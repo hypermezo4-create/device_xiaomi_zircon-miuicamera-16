@@ -1,0 +1,25 @@
+binder_use(miuicamera_app)
+binder_call(miuicamera_app, hal_camera_default)
+
+type miuicamera_app, domain, coredomain;
+
+app_domain(miuicamera_app)
+net_domain(miuicamera_app)
+
+allow miuicamera_app {
+    app_api_service
+    audioserver_service
+    cameraserver_service
+    mediaextractor_service
+    mediametrics_service
+    mediaserver_service
+}:service_manager find;
+
+dontaudit miuicamera_app radio_service:service_manager find;
+
+r_dir_file(miuicamera_app, persist_data_file)
+
+allow miuicamera_app app_data_file:file execute;
+allow miuicamera_app privapp_data_file:file execute;
+
+get_prop(miuicamera_app, vendor_panel_info_prop)
